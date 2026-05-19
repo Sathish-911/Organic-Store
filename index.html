@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHLOGYX Organic Store - Premium Organic Products Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- TOP HEADER -->
+    <header class="top-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">🌿 TECHLOGYX</div>
+                <span class="tagline">Organic Store</span>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for products, brands..." class="search-input">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="header-icons">
+                <div class="header-icon" id="account-btn" title="Account">
+                    <i class="fas fa-user"></i>
+                    <span>Account</span>
+                </div>
+                <div class="header-icon" id="wishlist-toggle" title="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count" id="wishlist-count">0</span>
+                </div>
+                <div class="header-icon" id="cart-icon" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATEGORY NAV -->
+    <nav class="category-nav">
+        <button class="category-item active" data-category="all">
+            <i class="fas fa-th"></i> All Products
+        </button>
+        <button class="category-item" data-category="Fruits">
+            <i class="fas fa-apple-alt"></i> Fresh Fruits
+        </button>
+        <button class="category-item" data-category="Vegitables">
+            <i class="fas fa-carrot"></i> Vegetables
+        </button>
+        <button class="category-item" data-category="Leafy">
+            <i class="fas fa-leaf"></i> Leafy Greens
+        </button>
+        <button class="category-item" data-category="deals">
+            <i class="fas fa-fire"></i> Deals
+        </button>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <section class="hero-banner">
+        <div class="banner-content">
+            <h1>🌱 Farm Fresh Organic Products</h1>
+            <p>Premium quality, pesticide-free produce delivered to your doorstep</p>
+            <div class="banner-badges">
+                <span class="badge"><i class="fas fa-shipping-fast"></i> Next Day Delivery</span>
+                <span class="badge"><i class="fas fa-shield-alt"></i> 100% Organic</span>
+                <span class="badge"><i class="fas fa-undo"></i> Easy Returns</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-container">
+        <!-- SIDEBAR FILTERS -->
+        <aside class="filters-sidebar">
+            <div class="filter-section">
+                <h4 class="filter-title">Filters</h4>
+                <button class="clear-filters" id="clear-filters">Clear All</button>
+            </div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Category</h4>
+                <div class="filter-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="category-filter" value="Fruits"> Fruits
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="category-filter" value="Vegitables"> Vegetables
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="category-filter" value="Leafy"> Leafy Greens
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Price Range</h4>
+                <div class="price-range">
+                    <input type="range" id="price-min" class="price-slider" min="0" max="500" value="0">
+                    <input type="range" id="price-max" class="price-slider" min="0" max="500" value="500">
+                    <div class="price-display">
+                        <span>₹<span id="min-price">0</span></span> - <span>₹<span id="max-price">500</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Rating</h4>
+                <div class="filter-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="rating-filter" value="5"> ⭐⭐⭐⭐⭐ 5 Star
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="rating-filter" value="4"> ⭐⭐⭐⭐ 4 Star & Above
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="rating-filter" value="3"> ⭐⭐⭐ 3 Star & Above
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Discount</h4>
+                <div class="filter-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="discount-filter" value="10"> 10% & Above
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="discount-filter" value="20"> 20% & Above
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="discount-filter" value="30"> 30% & Above
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- PRODUCTS SECTION -->
+        <section class="products-section">
+            <div class="products-header">
+                <h2>Products</h2>
+                <div class="sort-section">
+                    <select id="sort-select" class="sort-dropdown">
+                        <option value="relevance">Sort by: Relevance</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="newest">Newest First</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be inserted here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-empty" id="cart-empty">
+            <i class="fas fa-shopping-bag"></i>
+            <p>Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery:</span>
+                    <span id="delivery-charge">Free</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- WISHLIST SIDEBAR -->
+    <div class="wishlist-sidebar" id="wishlist-sidebar">
+        <div class="wishlist-header">
+            <h3>My Wishlist</h3>
+            <button class="close-wishlist" id="close-wishlist"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="wishlist-items" id="wishlist-items"></div>
+        <div class="wishlist-empty" id="wishlist-empty">
+            <i class="fas fa-heart"></i>
+            <p>Your wishlist is empty</p>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="checkout-modal">
+            <button class="close-modal" id="close-checkout-modal"><i class="fas fa-times"></i></button>
+            <h2>Secure Checkout</h2>
+            <form id="checkout-form">
+                <div class="form-section">
+                    <h3>Delivery Address</h3>
+                    <div class="form-row">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <input type="text" placeholder="Address" class="full-width" required>
+                    <div class="form-row">
+                        <input type="text" placeholder="City" required>
+                        <input type="text" placeholder="PIN Code" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Payment Method</h3>
+                    <div class="payment-options">
+                        <label>
+                            <input type="radio" name="payment" value="card" checked>
+                            Credit/Debit Card
+                        </label>
+                        <label>
+                            <input type="radio" name="payment" value="upi">
+                            UPI
+                        </label>
+                        <label>
+                            <input type="radio" name="payment" value="cod">
+                            Cash on Delivery
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="order-btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LOGIN/SIGNUP MODAL -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="auth-modal">
+            <button class="close-modal" id="close-auth-modal"><i class="fas fa-times"></i></button>
+            
+            <!-- LOGIN TAB -->
+            <div class="auth-tab-content" id="login-tab">
+                <h2>Customer Login</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <input type="email" id="login-email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                </form>
+                <div class="auth-divider">OR</div>
+                <button class="google-btn" id="google-login">
+                    <i class="fab fa-google"></i> Login with Google
+                </button>
+                <button class="phone-btn" id="phone-login">
+                    <i class="fas fa-mobile-alt"></i> Login with Phone
+                </button>
+                <p class="auth-switch">Don't have an account? <span class="auth-link" onclick="switchAuthTab('signup')">Sign Up</span></p>
+            </div>
+            
+            <!-- SIGNUP TAB -->
+            <div class="auth-tab-content" id="signup-tab" style="display: none;">
+                <h2>Create Account</h2>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <input type="text" id="signup-name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="signup-email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="signup-phone" placeholder="Phone Number (with country code)" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Create Account</button>
+                </form>
+                <div class="auth-divider">OR</div>
+                <button class="google-btn" id="google-signup">
+                    <i class="fab fa-google"></i> Sign Up with Google
+                </button>
+                <button class="phone-btn" id="phone-signup">
+                    <i class="fas fa-mobile-alt"></i> Sign Up with Phone
+                </button>
+                <p class="auth-switch">Already have an account? <span class="auth-link" onclick="switchAuthTab('login')">Login</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHONE AUTHENTICATION MODAL -->
+    <div class="modal-overlay" id="phone-auth-modal">
+        <div class="phone-auth-modal">
+            <button class="close-modal" id="close-phone-auth"><i class="fas fa-times"></i></button>
+            <h2>Phone Verification</h2>
+            <form id="phone-auth-form">
+                <div class="form-group">
+                    <input type="tel" id="phone-input" placeholder="Enter your phone number" required>
+                    <small>Format: +91-9876543210</small>
+                </div>
+                <button type="submit" class="auth-btn">Send OTP</button>
+            </form>
+            <div class="otp-section" id="otp-section" style="display: none;">
+                <div class="form-group">
+                    <input type="text" id="otp-input" placeholder="Enter 6-digit OTP" maxlength="6" required>
+                </div>
+                <button type="button" class="auth-btn" id="verify-otp-btn">Verify OTP</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- OWNER DASHBOARD MODAL -->
+    <div class="modal-overlay" id="owner-dashboard-modal">
+        <div class="owner-dashboard">
+            <button class="close-modal" id="close-owner-dashboard"><i class="fas fa-times"></i></button>
+            <div class="dashboard-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Owner Dashboard</h2>
+                <button class="logout-btn" id="owner-logout">Logout</button>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="pending">
+                    <i class="fas fa-hourglass-start"></i> Pending Orders <span class="order-count" id="pending-count">0</span>
+                </button>
+                <button class="tab-btn" data-tab="accepted">
+                    <i class="fas fa-check-circle"></i> Accepted Orders <span class="order-count" id="accepted-count">0</span>
+                </button>
+                <button class="tab-btn" data-tab="completed">
+                    <i class="fas fa-check-double"></i> Completed <span class="order-count" id="completed-count">0</span>
+                </button>
+                <button class="tab-btn" data-tab="cancelled">
+                    <i class="fas fa-times-circle"></i> Cancelled <span class="order-count" id="cancelled-count">0</span>
+                </button>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- PENDING ORDERS -->
+                <div class="tab-content active" id="pending-tab">
+                    <div class="orders-list" id="pending-orders"></div>
+                </div>
+
+                <!-- ACCEPTED ORDERS -->
+                <div class="tab-content" id="accepted-tab">
+                    <div class="orders-list" id="accepted-orders"></div>
+                </div>
+
+                <!-- COMPLETED ORDERS -->
+                <div class="tab-content" id="completed-tab">
+                    <div class="orders-list" id="completed-orders"></div>
+                </div>
+
+                <!-- CANCELLED ORDERS -->
+                <div class="tab-content" id="cancelled-tab">
+                    <div class="orders-list" id="cancelled-orders"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER DETAILS MODAL -->
+    <div class="modal-overlay" id="order-details-modal">
+        <div class="order-details-modal">
+            <button class="close-modal" id="close-order-details"><i class="fas fa-times"></i></button>
+            <h2>Order Details</h2>
+            <div id="order-details-content"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>TECHLOGYX Organic Store brings you the freshest, most nutritious organic produce directly from certified farms to your kitchen.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TECHLOGYX Organic Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
